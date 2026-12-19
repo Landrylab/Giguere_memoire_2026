@@ -1,0 +1,53 @@
+# Main entrypoint of the workflow.
+# Please follow the best practices:
+# https://snakemake.readthedocs.io/en/stable/snakefiles/best_practices.html,
+# in particular regarding the standardized folder structure mentioned there.
+
+
+# load configuration
+# -----------------------------------------------------
+configfile: "config/config.yml"
+
+
+# load rules
+# -----------------------------------------------------
+include: "rules/quality_control.smk"
+include: "rules/call_variants.smk"
+include: "rules/cov_depth_analysis.smk"
+include: "rules/identify_species.smk"
+
+
+# optional messages, log and error handling
+# -----------------------------------------------------
+onstart:
+    print("\n--- Analysis started ---\n")
+
+
+onsuccess:
+    print("\n--- Workflow finished! ---\n")
+
+
+onerror:
+    print("\n--- An error occurred! ---\n")
+
+
+# adding qc if required
+# -----------------------------------------------------
+qc_output = list()
+
+if config["qc"] == True:
+    qc_output.append("quality/multiqc_report.html")
+
+
+# target rules
+# -----------------------------------------------------
+rule all:
+    input:
+        qc_output,
+        expand("gene_heatmaps/read_depth_{sample}.png", sample=config["samples"]),
+        expand("metagene_plots/{sample}/completed.txt", sample=config["samples"]),
+        expand("proportion_mapping/{sample}.txt", sample=config["samples"]),
+        expand("cov_files/{sample}.regions_cov.tsv", sample=config["samples"]),
+        expand("fungAMR_variant_reports/{sample}variant_report.html", sample=config["samples"]),
+
+    default_target: True
