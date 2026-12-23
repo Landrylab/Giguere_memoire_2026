@@ -1,0 +1,9 @@
+Species,# probes,# of regions in synth,probes by region,mean read depth in CTRL+ sample
+Aspergillus fumigatus,1754,50,35.1,13.8127
+Candida albicans,2393,61,39.2,9.22544
+Candidozyma auris,1124,55,20.4,7.07226
+Nakaseomyces glabratus,1466,62,23.6,11.328
+Candida parapsilosis,1772,59,30.0,6.88913
+Candida tropicalis,1518,56,27.1,3.01759
+Cryptococcus neoformans,1994,43,46.4,12.1546
+Pichia kudriavzevii,2732,50,54.6,64.081
